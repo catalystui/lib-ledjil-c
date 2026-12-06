@@ -35,4 +35,17 @@ if(NOT TARGET Catalyst::catalyst)
     message(FATAL_ERROR "Lédjil requires the Core target Catalyst::catalyst.")
 endif()
 
-# Module targets and their specific Core dependencies will be defined here.
+add_library(ledjlib_shared SHARED)
+add_library(ledjlib_static STATIC)
+configure_target(
+    NAME ledj
+    TARGETS ledjlib_shared ledjlib_static
+    SOURCES src/ledjlib.cpp
+)
+target_compile_definitions(ledjlib_shared PRIVATE LEDJLIB_EXPORTS INTERFACE LEDJLIB_USE_DLL)
+foreach(KIND shared static)
+    set(TARGET_NAME "ledjlib_${KIND}")
+    target_include_directories(${TARGET_NAME} PUBLIC "${PROJECT_SOURCE_DIR}/include")
+    target_link_libraries(${TARGET_NAME} PUBLIC Catalyst::catalyst)
+    add_library(Catalyst::ledj_${KIND} ALIAS ${TARGET_NAME})
+endforeach()
