@@ -22,7 +22,7 @@ Lédjil builds on [CatalystUI Core](https://github.com/catalystui/lib-core-c) an
 ## Development Status
 
 > [!NOTE]
-> Lédjil is in early development (1.0.0-alpha.1). LEDJLIB provides synchronous scoped Result logging to caller-provided sinks. The source build produces separate static and shared libraries; there are no prebuilt packages yet.
+> Lédjil is in early development (1.0.0-alpha.1). LEDJLIB provides synchronous scoped Result logging, level filtering, and ordered routing to caller-provided sinks. The source build produces separate static and shared libraries; there are no prebuilt packages yet.
 
 See the [documentation](docs/lang/en-US/index.md), [design assumptions](docs/lang/en-US/assumptions/index.md), and [API reference](docs/lang/en-US/api-reference/index.md).
 
