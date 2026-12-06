@@ -43,5 +43,45 @@ inline void log_route(const LOG_ROUTER* router, NUINT scope, LOG_LEVEL level, ::
     ::ledj_log_route(router, scope, level, result);
 }
 
+typedef ::LEDJLIB_LOG_TEXT LOG_TEXT;
+typedef ::LEDJLIB_LOG_EVENT LOG_EVENT;
+typedef ::LEDJLIB_LOG_EVENT_SINK LOG_EVENT_SINK;
+typedef ::LEDJLIB_LOG_EVENT_ROUTE LOG_EVENT_ROUTE;
+typedef ::LEDJLIB_LOG_EVENT_ROUTER LOG_EVENT_ROUTER;
+
+/** Validate and deliver one admitted event synchronously. */
+inline RESULT log_event_route(const LOG_EVENT_ROUTER* router, const LOG_EVENT* event) {
+    return ::ledj_log_event_route(router, event);
+}
+
+/** Write and flush an event to an already open C output stream. */
+inline RESULT log_stream_write(void* stream, const LOG_EVENT* event) {
+    return ::ledj_log_stream_write(stream, event);
+}
+
+#if LEDJLIB_HAS_ASYNC
+typedef ::LEDJLIB_LOG_ASYNC LOG_ASYNC;
+
+/** Start a worker using a fixed event count and caller-owned text storage. */
+inline RESULT log_async_start(LOG_ASYNC* worker, const LOG_EVENT_ROUTER* router, NUINT capacity, BYTE* storage, NUINT storage_size, NUINT text_capacity) {
+    return ::ledj_log_async_start(worker, router, capacity, storage, storage_size, text_capacity);
+}
+
+/** Copy and enqueue one admitted event without waiting for queue space. */
+inline RESULT log_async_submit(LOG_ASYNC* worker, const LOG_EVENT* event) {
+    return ::ledj_log_async_submit(worker, event);
+}
+
+/** Stop accepting new events while allowing the worker to drain queued events. */
+inline void log_async_close(LOG_ASYNC* worker) {
+    ::ledj_log_async_close(worker);
+}
+
+/** Join and release the worker after admission closes and producers finish. */
+inline RESULT log_async_free(LOG_ASYNC* worker) {
+    return ::ledj_log_async_free(worker);
+}
+#endif
+
 }
 #endif
